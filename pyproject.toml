@@ -8,9 +8,11 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "accelerate>=1.16.0",
     "fastapi>=0.165.2",
     "numpy>=2.5.5",
     "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
     "safetensors>=0.8.0",
     "tokenizers>=0.23.3",
     "torch>=2.15.0",

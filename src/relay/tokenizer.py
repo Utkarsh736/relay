@@ -1,12 +1,43 @@
-import os
-
-from dotenv import load_dotenv
 from transformers import AutoTokenizer
 
-load_dotenv()
+class Tokenizer:
+    def __init__(self, tokenizer):
+        self._tokenizer = tokenizer
 
-def load_tokenizer():
-    model_name = os.getenv("MODEL_NAME", "Qwen/Qwen3-0.6B")
-    hf_token = os.getenv("HF_TOKEN")
+    @classmethod
+    def from_pretrained(
+            cls,
+            model_name: str,
+            *,
+            token: str | None = None
+            ):
 
-    return AutoTokenizer.from_pretrained(model_name, token=hf_token)
+        hf_tokenizer = AutoTokenizer.from_pretrained(
+                model_name,
+                token=token,
+                )
+        return cls(hf_tokenizer)
+
+    def encode(self, text) -> str:
+        return self._tokenizer(
+                text,
+                return_tensors="pt",
+                )["input_ids"]
+
+    def decode(self, token_ids) -> str:
+        return self._tokenizer.decode(
+                token_ids,
+                skip_special_tokens=True,
+                )
+
+    @property
+    def stop_token_ids(self) -> set[int]:
+        ids = self._tokenizer.eos_token_id
+
+        if ids is None:
+            return set()
+
+        if isinstance(ids, int):
+            return {ids}
+
+        return {int(token_id) for token_id in ids}

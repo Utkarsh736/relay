@@ -1,8 +1,21 @@
 import torch
 
-def run(prompt: str, model, tokenizer, max_new_tokens: int = 20) -> str:
-    inputs = tokenizer(prompt, return_tensors="pt")
-    input_ids = inputs["input_ids"].to(model.device)
+def run(
+        prompt: str,
+        model,
+        tokenizer,
+        *,
+        max_new_tokens: int = 20,
+        extra_stop_token_ids=(),
+        ) -> str:
+
+    input_ids = tokenizer.encode(prompt).to(model.device)
+
+    if max_new_tokens <= 0:
+        return tokenizer.decode(input_ids[0])
+
+    stop_ids = set(tokenizer.stop_token_ids)
+    stop_ids.update(extra_stop_token_ids)
 
     with torch.inference_mode():
         for _ in range(max_new_tokens):
@@ -15,13 +28,7 @@ def run(prompt: str, model, tokenizer, max_new_tokens: int = 20) -> str:
             next_token = torch.argmax(next_token_logits, dim=-1, keepdim=True)
             input_ids = torch.cat([input_ids, next_token], dim=-1)
 
-            if (
-                tokenizer.eos_token_id is not None
-                and next_token.item() == tokenizer.eos_token_id
-                ):
-
+            if next_token.item() in stop_ids:
                 break
 
-    return tokenizer.decode(input_ids[0], skip_special_token=True)
-
-
+    return tokenizer.decode(input_ids[0])

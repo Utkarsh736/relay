@@ -1,0 +1,33 @@
+[project]
+name = "relay"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Utkarsh736", email = "54865380+Utkarsh736@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.2",
+    "numpy>=2.5.5",
+    "pydantic>=2.14.4",
+    "safetensors>=0.8.0",
+    "tokenizers>=0.23.3",
+    "torch>=2.15.0",
+    "transformers>=5.27.0",
+    "uvicorn>=0.56.0",
+]
+
+[project.scripts]
+relay = "relay:main"
+
+[build-system]
+requires = ["uv_build>=0.9.30,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+]

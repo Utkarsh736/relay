@@ -1,11 +1,37 @@
-# Python-generated files
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
 __pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # Virtual environments
-.venv
-.env
+.venv/
+venv/
+env/
+
+# Local model artifacts and caches
+models/
+hf_cache/
+*.safetensors
+*.pt
+*.pth
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Profiling artifacts
+*.prof
+*.trace.json
+*.nsys-rep
+*.ncu-rep
+
+# Local experiment outputs
+experiments/results/*
+!experiments/results/.gitkeep

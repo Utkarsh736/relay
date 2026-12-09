@@ -10,6 +10,12 @@ def run(
     extra_stop_token_ids=(),
 ) -> str:
 
+    if not prompt or not prompt.strip():
+        raise ValueError("prompt must be a non-empty string")
+
+    if max_new_tokens < 0:
+        raise ValueError("max_new_tokens must be non-negative")
+
     input_ids = tokenizer.encode(prompt).to(model.device)
 
     if max_new_tokens <= 0:

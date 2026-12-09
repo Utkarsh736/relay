@@ -3,9 +3,9 @@ import os
 import torch
 from dotenv import load_dotenv
 
-from .engine import run
-from .loader import load_model
-from .tokenizer import Tokenizer
+from .model.loader import load_model
+from .model.runner import run
+from .model.tokenizer import Tokenizer
 
 
 def main():

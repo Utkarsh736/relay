@@ -10,9 +10,7 @@ class Tokenizer:
         self._tokenizer = tokenizer
 
     @classmethod
-    def from_pretrained(
-        cls, model_name: str, *, token: str | None = None
-    ) -> Self:
+    def from_pretrained(cls, model_name: str, *, token: str | None = None) -> Self:
         hf_tokenizer = AutoTokenizer.from_pretrained(
             model_name,
             token=token,

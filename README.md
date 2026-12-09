@@ -69,7 +69,7 @@ src/relay/
 Clone the repository:
 
 ```bash
-git clone https://github.com/<username>/relay.git
+git clone https://github.com/Utkarsh736/relay.git
 cd relay
 ```
 

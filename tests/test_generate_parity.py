@@ -12,6 +12,8 @@ def test_greedy_matches_hf_generate():
     max_new_tokens = 15
 
     tokenizer = AutoTokenizer.from_pretrained(model_name)
+    assert tokenizer is not None
+
     model = AutoModelForCausalLM.from_pretrained(
         model_name,
         dtype=torch.float32,
@@ -32,6 +34,7 @@ def test_greedy_matches_hf_generate():
         )
 
     new_token_ids = generated_ids[0][prompt_len:]
-    expected_text = tokenizer.decode(new_token_ids, skip_special_token=True)
+    expected_text = tokenizer.decode(new_token_ids, skip_special_tokens=True)
+    assert isinstance(expected_text, str)
 
     assert expected_text in actual_text or actual_text == expected_text

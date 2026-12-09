@@ -1,13 +1,14 @@
 import torch
 
+
 def run(
-        prompt: str,
-        model,
-        tokenizer,
-        *,
-        max_new_tokens: int = 20,
-        extra_stop_token_ids=(),
-        ) -> str:
+    prompt: str,
+    model,
+    tokenizer,
+    *,
+    max_new_tokens: int = 20,
+    extra_stop_token_ids=(),
+) -> str:
 
     input_ids = tokenizer.encode(prompt).to(model.device)
 
@@ -23,7 +24,7 @@ def run(
             logits = outputs.logits
 
             next_token_logits = logits[:, -1, :]
-            
+
             # Greedy choice
             next_token = torch.argmax(next_token_logits, dim=-1, keepdim=True)
             input_ids = torch.cat([input_ids, next_token], dim=-1)
